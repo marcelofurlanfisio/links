@@ -132,16 +132,17 @@ a{color:inherit}
 .grupo h2{font-family:var(--font-sans);font-size:15px;font-weight:600;color:var(--text-muted);margin:0 0 var(--sp-3);letter-spacing:0}
 .lista{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3)}
 
-.card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--sp-4);min-height:64px;padding:var(--sp-4) var(--sp-5);text-decoration:none;background:var(--surface-card);border:1px solid var(--border-hairline);border-radius:var(--radius-card);box-shadow:var(--shadow-light);color:var(--text-heading);transition:box-shadow var(--dur-fast) var(--ease-in),background-color var(--dur-fast) var(--ease-in)}
+.card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--sp-4);min-height:64px;padding:var(--sp-4) var(--sp-5);text-decoration:none;background:var(--surface-card);border:1px solid var(--border-hairline);border-radius:var(--radius-card);box-shadow:var(--shadow-light);color:var(--text-heading);transition:box-shadow var(--dur-fast) var(--ease-in),background-color var(--dur-fast) var(--ease-in)}
 .card:hover{box-shadow:var(--shadow-medium)}
 .card:active{background:var(--surface-subtle)}
 .card-texto{display:flex;flex-direction:column;gap:2px;min-width:0}
 .card-titulo{font-weight:600;font-size:17px;line-height:1.3}
 .card-apoio{font-size:15px;color:var(--text-muted);line-height:1.4}
+.card > .icon:first-child{color:var(--text-accent)}
 .card .seta{color:var(--c-ink-400);width:20px;height:20px}
 
 /* Único botão sólido da tela */
-.card.principal{grid-template-columns:auto 1fr auto;background:var(--surface-accent-solid);border-color:var(--surface-accent-solid);color:var(--text-on-accent);box-shadow:none}
+.card.principal{background:var(--surface-accent-solid);border-color:var(--surface-accent-solid);color:var(--text-on-accent);box-shadow:none}
 .card.principal .seta,.card.principal .card-apoio{color:var(--text-on-accent)}
 .card.principal .card-apoio{opacity:.88}
 .card.principal:hover{background:var(--c-teal-700);border-color:var(--c-teal-700)}
@@ -194,6 +195,9 @@ a{color:inherit}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <!-- Ícones Lucide 0.454.0, só contorno -->
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></symbol>
   <symbol id="i-seta" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
   <symbol id="i-externo" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
@@ -237,6 +241,7 @@ a{color:inherit}
           </li>
           <li>
             <a class="card" href="https://maps.app.goo.gl/QVKjV537xp3RaWmW7" target="_blank" rel="noopener">
+              <svg class="icon"><use href="#i-pin"/></svg>
               <span class="card-texto"><span class="card-titulo">Como chegar ao consultório</span><span class="card-apoio">Rua Fonte da Saudade, 182, Jardim São Paulo, Americana</span></span>
               <svg class="icon seta"><use href="#i-externo"/></svg>
             </a>
@@ -249,18 +254,21 @@ a{color:inherit}
         <ul class="lista">
           <li>
             <a class="card" href="https://marcelofurlanfisio.github.io/curso_liberacao_miofascial/">
+              <svg class="icon"><use href="#i-cap"/></svg>
               <span class="card-texto"><span class="badge">Inscrições abertas</span><span class="card-titulo">Curso prático em Liberação Miofascial</span><span class="card-apoio tabular">27 de fevereiro de 2027 · 10&nbsp;horas · Campinas, SP</span></span>
               <svg class="icon seta"><use href="#i-seta"/></svg>
             </a>
           </li>
           <li>
             <a class="card" href="https://marcelofurlanfisio.github.io/cursos/">
+              <svg class="icon"><use href="#i-book"/></svg>
               <span class="card-texto"><span class="card-titulo">Todos os cursos e formações</span><span class="card-apoio">Formações e cursos com o Prof. Marcelo Furlan</span></span>
               <svg class="icon seta"><use href="#i-seta"/></svg>
             </a>
           </li>
           <li>
             <a class="card" href="https://marcelofurlanfisio.github.io/cadastro/">
+              <svg class="icon"><use href="#i-bell"/></svg>
               <span class="card-texto"><span class="card-titulo">Avise-me das próximas turmas</span><span class="card-apoio">Lista de espera dos outros cursos</span></span>
               <svg class="icon seta"><use href="#i-seta"/></svg>
             </a>
