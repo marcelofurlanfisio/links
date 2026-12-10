@@ -9,6 +9,14 @@
 <meta property="og:title" content="Dr. Marcelo Furlan · Fisioterapeuta Osteopata D.O.">
 <meta property="og:description" content="Agende uma consulta, veja como chegar e conheça os cursos.">
 <meta property="og:image" content="foto-marcelo-links.jpg">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2FKGS448V"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-Y2FKGS448V');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -245,6 +253,13 @@ a{color:inherit}
     if(navigator.share){navigator.share(dados).catch(function(){});return}
     if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){aviso('Link copiado')},function(){aviso(location.href)})}
     else{aviso(location.href)}
+  });
+  /* Cliques nos botões e ícones viram o evento "clique_link" no GA4 */
+  document.querySelectorAll('.card, .redes a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var nome=a.querySelector('.card-titulo')?a.querySelector('.card-titulo').textContent:a.getAttribute('aria-label');
+      if(typeof gtag==='function')gtag('event','clique_link',{link_nome:nome,link_url:a.href,transport_type:'beacon'});
+    });
   });
 })();
 </script>
