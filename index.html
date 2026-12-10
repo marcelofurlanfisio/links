@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<!-- Tag do Google (contêiner GTM-KQ9NXR2F). Uma tag só por página. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KQ9NXR2F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dr. Marcelo Furlan · Fisioterapeuta Osteopata D.O.</title>
@@ -48,14 +55,6 @@
   "https://instagram.com/marcelofurlanfisio"
  ]
 }
-</script>
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2FKGS448V"></script>
-<script>
-window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());
-gtag('config','G-Y2FKGS448V');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -302,11 +301,11 @@ a{color:inherit}
     if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){aviso('Link copiado')},function(){aviso(location.href)})}
     else{aviso(location.href)}
   });
-  /* Cliques nos botões e ícones viram o evento "clique_link" no GA4 */
+  /* Cliques nos botões e ícones viram o evento "clique_link" no dataLayer */
   document.querySelectorAll('.card, .redes a').forEach(function(a){
     a.addEventListener('click',function(){
       var nome=a.querySelector('.card-titulo')?a.querySelector('.card-titulo').textContent:a.getAttribute('aria-label');
-      if(typeof gtag==='function')gtag('event','clique_link',{link_nome:nome,link_url:a.href,transport_type:'beacon'});
+      window.dataLayer=window.dataLayer||[];dataLayer.push({event:'clique_link',link_nome:nome,link_url:a.href});
     });
   });
 })();
